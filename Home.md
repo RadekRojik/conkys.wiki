@@ -14,6 +14,6 @@
     Ujistěte se, že `hddtemp` neběží jako daemon. Přidejte spustitelná práva `chmod +x hdd.sh` a `chmod +x conkys_socket.sh`. Do sekce `conky.config` přidat řádek  
     `template0="${if_match \"${hddtemp \\1}\"!=\"N/A\"}\\1:${hddtemp \\1}°C ${endif}"`  
     Do sekce `conky.text` pak už jen stačí  
-    `${template0 nvme0n1} ${template0 sda}` atd. Je žádoucí kvůli zabránění duplicity hodnot přidat do databáze disků `conkys_data.conf` hodnotu **1** ve sloupci `ignorace` nvme0n1 disku. Je možné to zakázat i podle `TYPE` disku.  
-Pak stačí spustit `conkys_socket.sh`. Pakliže je to to co se chce, je třeba si to nastavit na automatické spouštění při startu PC.
+    `${template0 nvme0n1} ${template0 sda}` atd. Je žádoucí kvůli zabránění duplicity hodnot přidat do databáze disků `conkys_data.conf` hodnotu **1** ve sloupci `ignorace` nvme disků. Je možné to zakázat i podle `TYPE` disku.  
+Pak stačí spustit `conkys_socket.sh`. Vyžaduje nainstalovaný `socat`. Pakliže je to to co se chce, je třeba si to nastavit na automatické spouštění při startu PC.
 -  Jestli běží `conkys_socket.sh` může se přistupovat k teplotám i přez webový prohlížeč na adrese `127.0.0.1:7634`
